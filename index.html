@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hisaab: trip accounts for truck owners</title>
+<meta name="claude:search" content="Clickable prototype of Hisaab, a mobile app for Indian truck owners and drivers. Drivers log odometer, fuel and expenses per trip; owners see trip profit, month-end profit and loss with provisions, and truck utilization. Sample data only. Resembles a fleet management or transport ERP app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#1b2540;--mute:#5d6a85;--line:#d9dfeb;--acc:#f2a900;--acc-ink:#1b2540;--good:#13824b;--bad:#c0392b;--warn:#9a6700;--warnbg:#fff3cd;--goodbg:#e3f5ea;--badbg:#fbe4e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121828;--card:#1b2338;--ink:#e8ecf6;--mute:#98a3bd;--line:#2c3652;--good:#4cc38a;--bad:#ff8a7a;--warn:#f2c14e;--warnbg:#3a3118;--goodbg:#173a2a;--badbg:#412421}}
+:root[data-theme="dark"]{--bg:#121828;--card:#1b2338;--ink:#e8ecf6;--mute:#98a3bd;--line:#2c3652;--good:#4cc38a;--bad:#ff8a7a;--warn:#f2c14e;--warnbg:#3a3118;--goodbg:#173a2a;--badbg:#412421}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Mukta,"Segoe UI",system-ui,sans-serif}
+.app{max-width:460px;margin:0 auto;min-height:100vh;padding:0 14px 90px}
+header{padding:16px 2px 10px;display:flex;align-items:baseline;justify-content:space-between}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.5px}.logo i{font-style:normal;color:var(--acc)}
+.tag{color:var(--mute);font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:6px 0 14px}
+.seg button{border:0;background:none;color:var(--mute);font:600 15px Mukta,sans-serif;padding:10px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:0 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mute{color:var(--mute);font-size:14px}.big{font-size:26px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;font:700 16px Mukta,sans-serif;color:var(--ink);cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.act span{font-size:26px}.act.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.c-ok{background:var(--goodbg);color:var(--good)}.c-wait{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:800;border-bottom:0}tr.sub td{color:var(--mute);padding-left:12px;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}.bar b{display:block;height:100%;background:var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px env(safe-area-inset-bottom,0px);background:var(--bg);border-top:1px solid var(--line)}
+nav div{max-width:460px;margin:0 auto;display:flex}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:600 14px Mukta,sans-serif;padding:12px 4px;cursor:pointer}
+nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+.sheet{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet>div{background:var(--card);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.pop{align-items:center}.pop>div{border-radius:18px;margin:0 16px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;font:16px Mukta,sans-serif;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font:700 16px Mukta,sans-serif;cursor:pointer;margin-top:12px;background:var(--acc);color:var(--acc-ink)}
+.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.photo{height:96px;border-radius:10px;background:#20283d;color:#f2a900;display:flex;align-items:center;justify-content:center;font:800 30px ui-monospace,Menlo,monospace;letter-spacing:3px;margin-top:8px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none;font-size:15px}.log{padding:0;margin:0}
+.tyres{display:grid;gap:6px;margin-top:4px}.ty{border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px;display:flex;flex-direction:column;gap:1px;overflow:hidden}.ty span{color:var(--mute)}.note{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">Hisaab<i>.</i></div><div class="tag">Har trip ka hisaab</div></header>
+<div class="seg" role="tablist"><button id="bd" onclick="setRole('d')">I’m the driver</button><button id="bo" onclick="setRole('o')">I’m the owner</button></div>
+<main id="main"></main>
+<p class="note">Prototype with sample data. Nothing is saved.</p>
+</div>
+<nav id="nav"><div></div></nav>
+<div id="layer"></div>
+<script>
+var role='d',tab='trips',dTab='trip',popSeen=false,tyreLog=[],TY={};
+var live={truck:'KL 11 AB 4521',route:'Kozhikode to Delhi',km:452310,start:452310,exp:0,fuelL:0,ev:[{t:'Trip started',d:'Today 06:10',k:452310}]};
+var trips=[
+{r:'Kochi to Chennai',tr:'KL 07 CD 3302',dr:'Suresh',ld:'28 Nov',st:'ok',p:21400},
+{r:'Kozhikode to Pune',tr:'KL 11 AB 4521',dr:'Ravi',ld:'27 Nov',st:'ok',p:38650},
+{r:'Coimbatore to Hyderabad',tr:'TN 38 EF 1180',dr:'Mani',ld:'25 Nov',st:'wait',p:15200},
+{r:'Kochi to Mumbai',tr:'KL 07 GH 9017',dr:'Anil',ld:'24 Nov',st:'prov',p:-6100,why:'Breakdown near Satara'},
+{r:'Kozhikode to Bengaluru',tr:'KL 11 JK 6620',dr:'Basheer',ld:'22 Nov',st:'ok',p:9800}];
+function inr(n){var s=Math.abs(Math.round(n)).toString(),l=s.slice(-3),r=s.slice(0,-3);if(r)l=r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l;return(n<0?'-':'')+'₹'+l}
+function km(n){return n.toLocaleString('en-IN')}
+function setRole(r){role=r;render()}
+function render(){
+document.getElementById('bd').className=role=='d'?'on':'';document.getElementById('bo').className=role=='o'?'on':'';
+var nav=document.querySelector('#nav div'),m=document.getElementById('main');
+if(role=='d'){nav.innerHTML=nb('dTab',[['trip','My trip'],['log','Entries']]);m.innerHTML=dTab=='trip'?driverTrip():driverLog()}
+else{nav.innerHTML=nb('tab',[['trips','Trips'],['month','Month'],['trucks','Trucks'],['tyres','Tyres']]);m.innerHTML=tab=='trips'?ownerTrips():tab=='month'?ownerMonth():tab=='tyres'?ownerTyres():ownerTrucks();
+if(!popSeen){popSeen=true;showPop()}}}
+function nb(v,a){return a.map(function(x){return '<button class="'+(window[v]==x[0]?'on':'')+'" onclick="'+v+'=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')}
+function driverTrip(){return '<div class="card"><div class="row"><div><h2>'+live.route+'</h2><div class="mute">'+live.truck+'</div></div><span class="chip c-ok">On trip</span></div><div class="mute" style="margin-top:10px">Last odometer</div><div class="big">'+km(live.km)+' km</div><div class="mute">Driven this trip: '+km(live.km-live.start)+' km</div></div>'+
+'<div class="grid"><button class="act p" onclick="openSheet(\'Fuel\')"><span>⛽</span>Fuel filled</button><button class="act" onclick="openSheet(\'Expense\')"><span>🧾</span>Add expense</button><button class="act" onclick="openSheet(\'Loading\')"><span>📦</span>Loading</button><button class="act" onclick="openSheet(\'Unloading\')"><span>🏭</span>Unloading</button></div><div class="grid"><button class="act" onclick="openSheet(\'Tyre\')"><span>🛞</span>Tyre work</button><button class="act" onclick="openSheet(\'Trip end\')"><span>🏁</span>End trip</button></div>'}
+function driverLog(){return '<div class="card"><h2>Today’s entries</h2><ul class="log">'+live.ev.map(function(e){return '<li><b>'+e.t+'</b><div class="mute">'+e.d+(e.k?' · '+km(e.k)+' km':'')+(e.x?' · '+e.x:'')+'</div></li>'}).join('')+'</ul></div><p class="mute">You can’t see freight or profit here. Only your trip entries.</p>'}
+function openSheet(t){var f='',needKm=(t!='Expense'&&t!='Tyre');
+if(needKm)f+='<label>Odometer photo</label><button class="btn g" style="margin-top:0" onclick="readPhoto()">📷 Take photo</button><div id="ph"></div>';
+if(t=='Fuel')f+='<label>Litres (from fuel slip)</label><input id="lt" type="number" inputmode="decimal" value="180"><label><input id="full" type="checkbox" checked style="width:auto"> Tank filled full</label>';
+if(t=='Tyre')f+=tyreForm();if(t=='Expense')f+='<label>Type</label><select id="et"><option>Toll</option><option>Halting</option><option>Loading and unloading</option><option>Police or RTO</option><option>Other</option></select><label>Amount (₹)</label><input id="am" type="number" inputmode="numeric" value="450">';
+document.getElementById('layer').innerHTML='<div class="sheet" onclick="if(event.target==this)closeL()"><div><h2>'+t+'</h2>'+f+'<button class="btn" onclick="save(\''+t+'\')">Save entry</button><button class="btn g" onclick="closeL()">Cancel</button></div></div>'}
+function readPhoto(){var v=live.km+(Math.floor(Math.random()*120)+60);document.getElementById('ph').innerHTML='<div class="photo">'+String(v).padStart(6,'0')+'</div><label>Read from photo. Is this correct?</label><input id="kmv" type="number" inputmode="numeric" value="'+v+'">'}
+function closeL(){document.getElementById('layer').innerHTML=''}
+function save(t){if(t=='Tyre'){saveTyre();return}var k=document.getElementById('kmv'),e={t:t,d:'Just now'};
+if(t!='Expense'){if(!k){alert('Take the odometer photo first.');return}e.k=+k.value;if(e.k<live.km){alert('Odometer can’t be lower than the last reading ('+km(live.km)+').');return}live.km=e.k}
+if(t=='Fuel'){var l=+document.getElementById('lt').value;live.fuelL+=l;e.x=l+' L'+(document.getElementById('full').checked?', full tank':'')}
+if(t=='Expense'){var a=+document.getElementById('am').value;live.exp+=a;e.t=document.getElementById('et').value;e.x=inr(a);live.exps.push({t:e.t,a:a})}
+live.ev.unshift(e);closeL();render()}
+function showPop(){document.getElementById('layer').innerHTML='<div class="sheet pop"><div><h2>12 trips pending settlement</h2><p class="mute">Trips loaded last month that still need closing km, fuel slips or bills. 3 days left to close the month.</p><button class="btn" onclick="closeL();tab=\'trips\';render()">See pending trips</button><button class="btn g" onclick="closeL()">Later</button></div></div>'}
+function ownerTrips(){var h='<div class="card" style="border-color:var(--acc)"><div class="row"><div><h3>'+live.route+'</h3><div class="mute">'+live.truck+' · Driver: Ravi · today</div></div><span class="chip c-ok">Running</span></div><div class="mute" style="margin-top:8px">'+km(live.km-live.start)+' km so far · expenses '+inr(live.exp)+' · fuel '+live.fuelL+' L</div><button class="btn g" style="margin-top:10px" onclick="settleSheet()">Driver settlement</button></div>';
+return h+trips.map(function(t){var c=t.st=='ok'?'<span class="chip c-ok">Settled</span>':t.st=='wait'?'<span class="chip c-wait">Pending</span>':'<span class="chip c-bad">Provision</span>';
+return '<div class="card"><div class="row"><h3>'+t.r+'</h3>'+c+'</div><div class="mute">'+t.tr+' · '+t.dr+' · loaded '+t.ld+'</div><div class="row" style="margin-top:6px"><span class="mute">'+(t.why?t.why:'Trip profit')+'</span><span class="'+(t.p<0?'neg':'pos')+'">'+inr(t.p)+'</span></div></div>'}).join('')}
+function ownerMonth(){return '<div class="card"><h2>November profit and loss</h2><table><tr><td>Freight income</td><td>'+inr(1842000)+'</td></tr><tr><td>Operational (trip) expenses</td><td>-'+inr(1126400).slice(0)+'</td></tr><tr class="t"><td>Gross profit</td><td>'+inr(715600)+'</td></tr><tr><td>Maintenance and tyres</td><td>-'+inr(148000)+'</td></tr><tr><td>Administration</td><td>-'+inr(196500)+'</td></tr><tr class="sub"><td>Staff salary, food, stay</td><td>'+inr(130000)+'</td></tr><tr class="sub"><td>Owner’s salary</td><td>'+inr(40000)+'</td></tr><tr class="sub"><td>Admin vehicle, other</td><td>'+inr(26500)+'</td></tr><tr class="t"><td>Net profit (settled trips)</td><td class="pos">'+inr(371100)+'</td></tr><tr><td><span class="chip c-bad">Provision</span> 2 exception trips</td><td>-'+inr(86000)+'</td></tr><tr class="t"><td>Net profit with provision</td><td class="pos">'+inr(285100)+'</td></tr></table></div><div class="card"><h3>Mileage: KL 11 AB 4521</h3><div class="row"><span class="mute">Actual vs standard</span><b>3.2 vs 3.8 km/l</b></div><div class="row"><span class="mute">Loss on 2,040 km trip</span><span class="neg">'+inr(9300)+'</span></div></div>'}
+function ownerTrucks(){var u=[['KL 11 AB 4521',88,'Ravi'],['KL 07 CD 3302',76,'Suresh'],['TN 38 EF 1180',71,'Mani'],['KL 11 JK 6620',64,'Basheer'],['KL 07 GH 9017',41,'Anil']];
+return '<div class="card"><h2>Truck utilization, November</h2>'+u.map(function(x){return '<div style="margin-bottom:12px"><div class="row"><b>'+x[0]+'</b><span>'+x[1]+'% of days on trip</span></div><div class="bar"><b style="width:'+x[1]+'%"></b></div><div class="mute">Driver: '+x[2]+(x[1]<50?' · idle days high, check breakdown':'')+'</div></div>'}).join('')+'</div>'}
+var AX=[['Front axle',['L-S','R-S']],['Rear axle 1',['L-O','L-I','R-I','R-O']],['Rear axle 2',['L-O','L-I','R-I','R-O']]];
+var BR=['MRF','Apollo','JK Tyre','CEAT','Bridgestone','Other'];
+function pk(a,s){return a+'|'+s}
+function pn(s){return (s[0]=='L'?'Left':'Right')+(s[2]=='O'?', outer':s[2]=='I'?', inner':'')}
+AX.forEach(function(a,i){a[1].forEach(function(s,j){TY[pk(i,s)]={no:'MRF-'+(41000+i*37+j*11),brand:BR[(i+j)%4],cond:j%3==2?'Retread':'New',fit:live.start-(60000+i*9000+j*7500),cost:j%3==2?9800:24500+i*500,work:j==1?800:0}})});
+function tyreForm(){setTimeout(posOpts,0);return '<label>What did you do?</label><select id="ta"><option>Tyre fitted</option><option>Tyre work (puncture or repair)</option><option>Tyre removed</option></select><label>Tyre number photo</label><button class="btn g" style="margin-top:0" onclick="readTyre()">📷 Take photo</button><div id="tp"></div><label>Axle</label><select id="tx" onchange="posOpts()">'+AX.map(function(a,i){return '<option value="'+i+'">'+a[0]+'</option>'}).join('')+'</select><label>Side and position</label><select id="tpos"></select><label>Tyre type</label><select id="tc"><option>New</option><option>Retread</option></select><label>Brand</label><select id="tb">'+BR.map(function(b){return '<option>'+b+'</option>'}).join('')+'</select><label>Truck odometer now (km)</label><input id="tk" type="number" inputmode="numeric" value="'+live.km+'"><label>Cost (₹)</label><input id="tcost" type="number" inputmode="numeric" placeholder="e.g. 24500">'}
+function posOpts(){var i=+document.getElementById('tx').value;document.getElementById('tpos').innerHTML=AX[i][1].map(function(s){return '<option value="'+s+'">'+pn(s)+'</option>'}).join('')}
+function readTyre(){var n='MRF-'+(Math.floor(Math.random()*90000)+10000);document.getElementById('tp').innerHTML='<div class="photo" style="font-size:22px">'+n+'</div><label>Read from photo. Correct it if needed.</label><input id="tn" value="'+n+'">'}
+function saveTyre(){var n=document.getElementById('tn');if(!n||!n.value){alert('Take the tyre number photo first.');return}
+var a=document.getElementById('ta').value,x=+document.getElementById('tx').value,s=document.getElementById('tpos').value,k=+document.getElementById('tk').value,b=document.getElementById('tb').value,c=document.getElementById('tc').value,w=AX[x][0]+', '+pn(s);
+var cost=+document.getElementById('tcost').value||0;if(a=='Tyre fitted')TY[pk(x,s)]={no:n.value,brand:b,cond:c,fit:k,cost:cost,work:0};else if(a.indexOf('work')>0){var t0=TY[pk(x,s)];if(t0)t0.work=(t0.work||0)+cost}
+tyreLog.unshift({a:a,c:c,no:n.value,b:b,w:w,k:k,cost:cost});
+live.ev.unshift({t:a+' ('+c+')',d:'Just now',k:k,x:n.value+', '+w});closeL();render()}
+function cpk(t){var d=live.km-t.fit;return d>0?'₹'+((t.cost+(t.work||0))/d).toFixed(2):'-'}
+function ownerTyres(){var tot=0,cs=0;Object.keys(TY).forEach(function(q){var t=TY[q],d=live.km-t.fit;tot+=t.cost+(t.work||0);if(d>0)cs+=(t.cost+(t.work||0))/d});var h='<div class="card"><h2>'+live.truck+'</h2><div class="mute">10-wheeler · 3 axles · 10 tyres</div><div class="row" style="margin-top:8px"><span class="mute">Tyre spend on this truck</span><b>'+inr(tot)+'</b></div><div class="row"><span class="mute">Tyre cost per truck km</span><b>₹'+cs.toFixed(2)+'/km</b></div></div><div class="card"><h3>Tyre map and km run</h3>';
+AX.forEach(function(a,i){h+='<div class="mute" style="margin-top:8px">'+a[0]+'</div><div class="tyres" style="grid-template-columns:repeat('+a[1].length+',1fr)">'+a[1].map(function(s){var t=TY[pk(i,s)];return '<div class="ty"><b>'+t.no+'</b><span>'+t.brand+' · '+t.cond+'</span><span>'+km(live.km-t.fit)+' km</span><span>'+inr(t.cost+(t.work||0))+'</span><span>'+cpk(t)+'/km</span></div>'}).join('')+'</div>'});
+h+='</div><div class="card"><h3>Tyre history</h3>'+(tyreLog.length?'<ul class="log">'+tyreLog.map(function(l){return '<li><b>'+l.a+' · '+l.c+'</b><div class="mute">'+l.no+' · '+l.b+' · '+l.w+' · at '+km(l.k)+' km'+(l.cost?' · '+inr(l.cost):'')+'</div></li>'}).join('')+'</ul>':'<p class="mute">No tyre work yet. Use Tyre work in the driver view.</p>')+'</div>';return h}
+live.exps=[{t:'Toll',a:1850},{t:'Halting',a:600}];live.exp=2450;
+var ST={adv:15000,days:5,rate:500,ok:{}};
+function settleSheet(){var rows=live.exps.map(function(x,i){if(ST.ok[i]===undefined)ST.ok[i]=true;return '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" style="width:auto" '+(ST.ok[i]?'checked':'')+' onchange="ST.ok['+i+']=this.checked;calcSt()"><span style="flex:1">'+x.t+'</span><b>'+inr(x.a)+'</b></label>'}).join('');
+document.getElementById('layer').innerHTML='<div class="sheet" onclick="if(event.target==this)closeL()"><div><h2>Driver settlement</h2><div class="mute">Ravi · '+live.route+'</div><label>Advance given (₹)</label><input id="sa" type="number" inputmode="numeric" value="'+ST.adv+'" oninput="calcSt()"><div class="row" style="gap:10px;align-items:flex-start"><div style="flex:1"><label>Batta days</label><input id="sd" type="number" inputmode="numeric" value="'+ST.days+'" oninput="calcSt()"></div><div style="flex:1"><label>Rate per day (₹)</label><input id="sr" type="number" inputmode="numeric" value="'+ST.rate+'" oninput="calcSt()"></div></div><label>Expenses entered by driver. Tick to approve.</label>'+rows+'<div id="sres" class="card" style="margin-top:12px"></div><button class="btn" onclick="closeL()">Close</button></div></div>';calcSt()}
+function calcSt(){ST.adv=+document.getElementById('sa').value||0;ST.days=+document.getElementById('sd').value||0;ST.rate=+document.getElementById('sr').value||0;var e=0;live.exps.forEach(function(x,i){if(ST.ok[i])e+=x.a});var b=ST.days*ST.rate,bal=ST.adv-e-b;document.getElementById('sres').innerHTML='<table><tr><td>Advance given</td><td>'+inr(ST.adv)+'</td></tr><tr><td>Approved expenses</td><td>-'+inr(e)+'</td></tr><tr><td>Batta ('+ST.days+' × '+inr(ST.rate)+')</td><td>-'+inr(b)+'</td></tr><tr class="t"><td>'+(bal>=0?'Driver returns':'Pay driver')+'</td><td class="'+(bal>=0?'pos':'neg')+'">'+inr(Math.abs(bal))+'</td></tr></table>'}
+render();
+</script>
+</body>
+</html>
