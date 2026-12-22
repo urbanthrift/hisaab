@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hisaab-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APP_CODE
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://urbanthrift.github.io
