@@ -2,126 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hisaab: trip accounts for truck owners</title>
-<meta name="claude:search" content="Clickable prototype of Hisaab, a mobile app for Indian truck owners and drivers. Drivers log odometer, fuel and expenses per trip; owners see trip profit, month-end profit and loss with provisions, and truck utilization. Sample data only. Resembles a fleet management or transport ERP app.">
+<title>Hisaab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<meta name="theme-color" content="#f2a900">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
 <style>
-:root{--bg:#eef1f6;--card:#fff;--ink:#1b2540;--mute:#5d6a85;--line:#d9dfeb;--acc:#f2a900;--acc-ink:#1b2540;--good:#13824b;--bad:#c0392b;--warn:#9a6700;--warnbg:#fff3cd;--goodbg:#e3f5ea;--badbg:#fbe4e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121828;--card:#1b2338;--ink:#e8ecf6;--mute:#98a3bd;--line:#2c3652;--good:#4cc38a;--bad:#ff8a7a;--warn:#f2c14e;--warnbg:#3a3118;--goodbg:#173a2a;--badbg:#412421}}
-:root[data-theme="dark"]{--bg:#121828;--card:#1b2338;--ink:#e8ecf6;--mute:#98a3bd;--line:#2c3652;--good:#4cc38a;--bad:#ff8a7a;--warn:#f2c14e;--warnbg:#3a3118;--goodbg:#173a2a;--badbg:#412421}
+:root{--bg:#eef1f6;--card:#fff;--ink:#1b2540;--mute:#5d6a85;--line:#d9dfeb;--acc:#f2a900;--good:#13824b;--bad:#c0392b;--goodbg:#e3f5ea;--warnbg:#fff3cd;--warn:#9a6700}
+@media(prefers-color-scheme:dark){:root{--bg:#121828;--card:#1b2338;--ink:#e8ecf6;--mute:#98a3bd;--line:#2c3652;--good:#4cc38a;--bad:#ff8a7a;--goodbg:#173a2a;--warnbg:#3a3118;--warn:#f2c14e}}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 Mukta,"Segoe UI",system-ui,sans-serif}
-.app{max-width:460px;margin:0 auto;min-height:100vh;padding:0 14px 90px}
-header{padding:16px 2px 10px;display:flex;align-items:baseline;justify-content:space-between}
-.logo{font-weight:800;font-size:28px;letter-spacing:-.5px}.logo i{font-style:normal;color:var(--acc)}
-.tag{color:var(--mute);font-size:13px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:6px 0 14px}
-.seg button{border:0;background:none;color:var(--mute);font:600 15px Mukta,sans-serif;padding:10px;border-radius:9px;cursor:pointer}
-.seg button.on{background:var(--acc);color:var(--acc-ink)}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0)}
+.app{max-width:460px;margin:0 auto;padding:0 14px 90px}
+header{padding:14px 2px 8px;display:flex;align-items:baseline;justify-content:space-between}
+.logo{font-weight:800;font-size:26px}.logo i{font-style:normal;color:var(--acc)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:4px 0 14px}
+.seg button{border:0;background:none;color:var(--mute);font:600 15px inherit;padding:10px;border-radius:9px}
+.seg button.on{background:var(--acc);color:#1b2540}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:0 0 6px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mute{color:var(--mute);font-size:14px}.big{font-size:26px;font-weight:800}
+.mute{color:var(--mute);font-size:14px}.big{font-size:26px;font-weight:800}.tap{cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.act{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;font:700 16px Mukta,sans-serif;color:var(--ink);cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.act span{font-size:26px}.act.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
-.c-ok{background:var(--goodbg);color:var(--good)}.c-wait{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}
+.act{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;font:700 16px inherit;color:var(--ink);min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.act span{font-size:26px}.act.p{background:var(--acc);border-color:var(--acc);color:#1b2540}
+.chip{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}.c-ok{background:var(--goodbg);color:var(--good)}.c-wait{background:var(--warnbg);color:var(--warn)}
 .pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-tr.t td{font-weight:800;border-bottom:0}tr.sub td{color:var(--mute);padding-left:12px;font-size:14px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}.bar b{display:block;height:100%;background:var(--acc)}
-nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px env(safe-area-inset-bottom,0px);background:var(--bg);border-top:1px solid var(--line)}
-nav div{max-width:460px;margin:0 auto;display:flex}
-nav button{flex:1;border:0;background:none;color:var(--mute);font:600 14px Mukta,sans-serif;padding:12px 4px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}tr.t td{font-weight:800;border-bottom:0}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px env(safe-area-inset-bottom,0);background:var(--bg);border-top:1px solid var(--line)}
+nav div{max-width:460px;margin:0 auto;display:flex}nav button{flex:1;border:0;background:none;color:var(--mute);font:600 14px inherit;padding:12px 4px}
 nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
 .sheet{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
-.sheet>div{background:var(--card);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
-.pop{align-items:center}.pop>div{border-radius:18px;margin:0 16px}
+.sheet>div{background:var(--card);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0));max-height:90vh;overflow:auto}
 label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-input,select{width:100%;font:16px Mukta,sans-serif;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btn{width:100%;border:0;border-radius:12px;padding:14px;font:700 16px Mukta,sans-serif;cursor:pointer;margin-top:12px;background:var(--acc);color:var(--acc-ink)}
-.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.photo{height:96px;border-radius:10px;background:#20283d;color:#f2a900;display:flex;align-items:center;justify-content:center;font:800 30px ui-monospace,Menlo,monospace;letter-spacing:3px;margin-top:8px}
-.log li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none;font-size:15px}.log{padding:0;margin:0}
-.tyres{display:grid;gap:6px;margin-top:4px}.ty{border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px;display:flex;flex-direction:column;gap:1px;overflow:hidden}.ty span{color:var(--mute)}.note{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{width:100%;font:16px inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font:700 16px inherit;margin-top:12px;background:var(--acc);color:#1b2540}.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.log{padding:0;margin:0}.log li,.li2{padding:8px 0;border-bottom:1px solid var(--line);list-style:none;font-size:15px}.li2{display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:none;color:var(--bad);font:600 14px inherit}.sm{width:auto;margin:0;padding:8px 14px}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">Hisaab<i>.</i></div><div class="tag">Har trip ka hisaab</div></header>
-<div class="seg" role="tablist"><button id="bd" onclick="setRole('d')">I’m the driver</button><button id="bo" onclick="setRole('o')">I’m the owner</button></div>
+<header><div class="logo">Hisaab<i>.</i></div><div class="mute">Har trip ka hisaab</div></header>
+<div class="seg"><button id="bo" onclick="setMode('o')">Owner</button><button id="bd" onclick="setMode('d')">Driver</button></div>
 <main id="main"></main>
-<p class="note">Prototype with sample data. Nothing is saved.</p>
 </div>
-<nav id="nav"><div></div></nav>
-<div id="layer"></div>
+<nav id="nav"><div></div></nav><div id="layer"></div>
 <script>
-var role='d',tab='trips',dTab='trip',popSeen=false,tyreLog=[],TY={};
-var live={truck:'KL 11 AB 4521',route:'Kozhikode to Delhi',km:452310,start:452310,exp:0,fuelL:0,ev:[{t:'Trip started',d:'Today 06:10',k:452310}]};
-var trips=[
-{r:'Kochi to Chennai',tr:'KL 07 CD 3302',dr:'Suresh',ld:'28 Nov',st:'ok',p:21400},
-{r:'Kozhikode to Pune',tr:'KL 11 AB 4521',dr:'Ravi',ld:'27 Nov',st:'ok',p:38650},
-{r:'Coimbatore to Hyderabad',tr:'TN 38 EF 1180',dr:'Mani',ld:'25 Nov',st:'wait',p:15200},
-{r:'Kochi to Mumbai',tr:'KL 07 GH 9017',dr:'Anil',ld:'24 Nov',st:'prov',p:-6100,why:'Breakdown near Satara'},
-{r:'Kozhikode to Bengaluru',tr:'KL 11 JK 6620',dr:'Basheer',ld:'22 Nov',st:'ok',p:9800}];
-function inr(n){var s=Math.abs(Math.round(n)).toString(),l=s.slice(-3),r=s.slice(0,-3);if(r)l=r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l;return(n<0?'-':'')+'₹'+l}
-function km(n){return n.toLocaleString('en-IN')}
-function setRole(r){role=r;render()}
-function render(){
-document.getElementById('bd').className=role=='d'?'on':'';document.getElementById('bo').className=role=='o'?'on':'';
-var nav=document.querySelector('#nav div'),m=document.getElementById('main');
-if(role=='d'){nav.innerHTML=nb('dTab',[['trip','My trip'],['log','Entries']]);m.innerHTML=dTab=='trip'?driverTrip():driverLog()}
-else{nav.innerHTML=nb('tab',[['trips','Trips'],['month','Month'],['trucks','Trucks'],['tyres','Tyres']]);m.innerHTML=tab=='trips'?ownerTrips():tab=='month'?ownerMonth():tab=='tyres'?ownerTyres():ownerTrucks();
-if(!popSeen){popSeen=true;showPop()}}}
-function nb(v,a){return a.map(function(x){return '<button class="'+(window[v]==x[0]?'on':'')+'" onclick="'+v+'=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')}
-function driverTrip(){return '<div class="card"><div class="row"><div><h2>'+live.route+'</h2><div class="mute">'+live.truck+'</div></div><span class="chip c-ok">On trip</span></div><div class="mute" style="margin-top:10px">Last odometer</div><div class="big">'+km(live.km)+' km</div><div class="mute">Driven this trip: '+km(live.km-live.start)+' km</div></div>'+
-'<div class="grid"><button class="act p" onclick="openSheet(\'Fuel\')"><span>⛽</span>Fuel filled</button><button class="act" onclick="openSheet(\'Expense\')"><span>🧾</span>Add expense</button><button class="act" onclick="openSheet(\'Loading\')"><span>📦</span>Loading</button><button class="act" onclick="openSheet(\'Unloading\')"><span>🏭</span>Unloading</button></div><div class="grid"><button class="act" onclick="openSheet(\'Tyre\')"><span>🛞</span>Tyre work</button><button class="act" onclick="openSheet(\'Trip end\')"><span>🏁</span>End trip</button></div>'}
-function driverLog(){return '<div class="card"><h2>Today’s entries</h2><ul class="log">'+live.ev.map(function(e){return '<li><b>'+e.t+'</b><div class="mute">'+e.d+(e.k?' · '+km(e.k)+' km':'')+(e.x?' · '+e.x:'')+'</div></li>'}).join('')+'</ul></div><p class="mute">You can’t see freight or profit here. Only your trip entries.</p>'}
-function openSheet(t){var f='',needKm=(t!='Expense'&&t!='Tyre');
-if(needKm)f+='<label>Odometer photo</label><button class="btn g" style="margin-top:0" onclick="readPhoto()">📷 Take photo</button><div id="ph"></div>';
-if(t=='Fuel')f+='<label>Litres (from fuel slip)</label><input id="lt" type="number" inputmode="decimal" value="180"><label><input id="full" type="checkbox" checked style="width:auto"> Tank filled full</label>';
-if(t=='Tyre')f+=tyreForm();if(t=='Expense')f+='<label>Type</label><select id="et"><option>Toll</option><option>Halting</option><option>Loading and unloading</option><option>Police or RTO</option><option>Other</option></select><label>Amount (₹)</label><input id="am" type="number" inputmode="numeric" value="450">';
-document.getElementById('layer').innerHTML='<div class="sheet" onclick="if(event.target==this)closeL()"><div><h2>'+t+'</h2>'+f+'<button class="btn" onclick="save(\''+t+'\')">Save entry</button><button class="btn g" onclick="closeL()">Cancel</button></div></div>'}
-function readPhoto(){var v=live.km+(Math.floor(Math.random()*120)+60);document.getElementById('ph').innerHTML='<div class="photo">'+String(v).padStart(6,'0')+'</div><label>Read from photo. Is this correct?</label><input id="kmv" type="number" inputmode="numeric" value="'+v+'">'}
-function closeL(){document.getElementById('layer').innerHTML=''}
-function save(t){if(t=='Tyre'){saveTyre();return}var k=document.getElementById('kmv'),e={t:t,d:'Just now'};
-if(t!='Expense'){if(!k){alert('Take the odometer photo first.');return}e.k=+k.value;if(e.k<live.km){alert('Odometer can’t be lower than the last reading ('+km(live.km)+').');return}live.km=e.k}
-if(t=='Fuel'){var l=+document.getElementById('lt').value;live.fuelL+=l;e.x=l+' L'+(document.getElementById('full').checked?', full tank':'')}
-if(t=='Expense'){var a=+document.getElementById('am').value;live.exp+=a;e.t=document.getElementById('et').value;e.x=inr(a);live.exps.push({t:e.t,a:a})}
-live.ev.unshift(e);closeL();render()}
-function showPop(){document.getElementById('layer').innerHTML='<div class="sheet pop"><div><h2>12 trips pending settlement</h2><p class="mute">Trips loaded last month that still need closing km, fuel slips or bills. 3 days left to close the month.</p><button class="btn" onclick="closeL();tab=\'trips\';render()">See pending trips</button><button class="btn g" onclick="closeL()">Later</button></div></div>'}
-function ownerTrips(){var h='<div class="card" style="border-color:var(--acc)"><div class="row"><div><h3>'+live.route+'</h3><div class="mute">'+live.truck+' · Driver: Ravi · today</div></div><span class="chip c-ok">Running</span></div><div class="mute" style="margin-top:8px">'+km(live.km-live.start)+' km so far · expenses '+inr(live.exp)+' · fuel '+live.fuelL+' L</div><button class="btn g" style="margin-top:10px" onclick="settleSheet()">Driver settlement</button></div>';
-return h+trips.map(function(t){var c=t.st=='ok'?'<span class="chip c-ok">Settled</span>':t.st=='wait'?'<span class="chip c-wait">Pending</span>':'<span class="chip c-bad">Provision</span>';
-return '<div class="card"><div class="row"><h3>'+t.r+'</h3>'+c+'</div><div class="mute">'+t.tr+' · '+t.dr+' · loaded '+t.ld+'</div><div class="row" style="margin-top:6px"><span class="mute">'+(t.why?t.why:'Trip profit')+'</span><span class="'+(t.p<0?'neg':'pos')+'">'+inr(t.p)+'</span></div></div>'}).join('')}
-function ownerMonth(){return '<div class="card"><h2>November profit and loss</h2><table><tr><td>Freight income</td><td>'+inr(1842000)+'</td></tr><tr><td>Operational (trip) expenses</td><td>-'+inr(1126400).slice(0)+'</td></tr><tr class="t"><td>Gross profit</td><td>'+inr(715600)+'</td></tr><tr><td>Maintenance and tyres</td><td>-'+inr(148000)+'</td></tr><tr><td>Administration</td><td>-'+inr(196500)+'</td></tr><tr class="sub"><td>Staff salary, food, stay</td><td>'+inr(130000)+'</td></tr><tr class="sub"><td>Owner’s salary</td><td>'+inr(40000)+'</td></tr><tr class="sub"><td>Admin vehicle, other</td><td>'+inr(26500)+'</td></tr><tr class="t"><td>Net profit (settled trips)</td><td class="pos">'+inr(371100)+'</td></tr><tr><td><span class="chip c-bad">Provision</span> 2 exception trips</td><td>-'+inr(86000)+'</td></tr><tr class="t"><td>Net profit with provision</td><td class="pos">'+inr(285100)+'</td></tr></table></div><div class="card"><h3>Mileage: KL 11 AB 4521</h3><div class="row"><span class="mute">Actual vs standard</span><b>3.2 vs 3.8 km/l</b></div><div class="row"><span class="mute">Loss on 2,040 km trip</span><span class="neg">'+inr(9300)+'</span></div></div>'}
-function ownerTrucks(){var u=[['KL 11 AB 4521',88,'Ravi'],['KL 07 CD 3302',76,'Suresh'],['TN 38 EF 1180',71,'Mani'],['KL 11 JK 6620',64,'Basheer'],['KL 07 GH 9017',41,'Anil']];
-return '<div class="card"><h2>Truck utilization, November</h2>'+u.map(function(x){return '<div style="margin-bottom:12px"><div class="row"><b>'+x[0]+'</b><span>'+x[1]+'% of days on trip</span></div><div class="bar"><b style="width:'+x[1]+'%"></b></div><div class="mute">Driver: '+x[2]+(x[1]<50?' · idle days high, check breakdown':'')+'</div></div>'}).join('')+'</div>'}
-var AX=[['Front axle',['L-S','R-S']],['Rear axle 1',['L-O','L-I','R-I','R-O']],['Rear axle 2',['L-O','L-I','R-I','R-O']]];
-var BR=['MRF','Apollo','JK Tyre','CEAT','Bridgestone','Other'];
-function pk(a,s){return a+'|'+s}
-function pn(s){return (s[0]=='L'?'Left':'Right')+(s[2]=='O'?', outer':s[2]=='I'?', inner':'')}
-AX.forEach(function(a,i){a[1].forEach(function(s,j){TY[pk(i,s)]={no:'MRF-'+(41000+i*37+j*11),brand:BR[(i+j)%4],cond:j%3==2?'Retread':'New',fit:live.start-(60000+i*9000+j*7500),cost:j%3==2?9800:24500+i*500,work:j==1?800:0}})});
-function tyreForm(){setTimeout(posOpts,0);return '<label>What did you do?</label><select id="ta"><option>Tyre fitted</option><option>Tyre work (puncture or repair)</option><option>Tyre removed</option></select><label>Tyre number photo</label><button class="btn g" style="margin-top:0" onclick="readTyre()">📷 Take photo</button><div id="tp"></div><label>Axle</label><select id="tx" onchange="posOpts()">'+AX.map(function(a,i){return '<option value="'+i+'">'+a[0]+'</option>'}).join('')+'</select><label>Side and position</label><select id="tpos"></select><label>Tyre type</label><select id="tc"><option>New</option><option>Retread</option></select><label>Brand</label><select id="tb">'+BR.map(function(b){return '<option>'+b+'</option>'}).join('')+'</select><label>Truck odometer now (km)</label><input id="tk" type="number" inputmode="numeric" value="'+live.km+'"><label>Cost (₹)</label><input id="tcost" type="number" inputmode="numeric" placeholder="e.g. 24500">'}
-function posOpts(){var i=+document.getElementById('tx').value;document.getElementById('tpos').innerHTML=AX[i][1].map(function(s){return '<option value="'+s+'">'+pn(s)+'</option>'}).join('')}
-function readTyre(){var n='MRF-'+(Math.floor(Math.random()*90000)+10000);document.getElementById('tp').innerHTML='<div class="photo" style="font-size:22px">'+n+'</div><label>Read from photo. Correct it if needed.</label><input id="tn" value="'+n+'">'}
-function saveTyre(){var n=document.getElementById('tn');if(!n||!n.value){alert('Take the tyre number photo first.');return}
-var a=document.getElementById('ta').value,x=+document.getElementById('tx').value,s=document.getElementById('tpos').value,k=+document.getElementById('tk').value,b=document.getElementById('tb').value,c=document.getElementById('tc').value,w=AX[x][0]+', '+pn(s);
-var cost=+document.getElementById('tcost').value||0;if(a=='Tyre fitted')TY[pk(x,s)]={no:n.value,brand:b,cond:c,fit:k,cost:cost,work:0};else if(a.indexOf('work')>0){var t0=TY[pk(x,s)];if(t0)t0.work=(t0.work||0)+cost}
-tyreLog.unshift({a:a,c:c,no:n.value,b:b,w:w,k:k,cost:cost});
-live.ev.unshift({t:a+' ('+c+')',d:'Just now',k:k,x:n.value+', '+w});closeL();render()}
-function cpk(t){var d=live.km-t.fit;return d>0?'₹'+((t.cost+(t.work||0))/d).toFixed(2):'-'}
-function ownerTyres(){var tot=0,cs=0;Object.keys(TY).forEach(function(q){var t=TY[q],d=live.km-t.fit;tot+=t.cost+(t.work||0);if(d>0)cs+=(t.cost+(t.work||0))/d});var h='<div class="card"><h2>'+live.truck+'</h2><div class="mute">10-wheeler · 3 axles · 10 tyres</div><div class="row" style="margin-top:8px"><span class="mute">Tyre spend on this truck</span><b>'+inr(tot)+'</b></div><div class="row"><span class="mute">Tyre cost per truck km</span><b>₹'+cs.toFixed(2)+'/km</b></div></div><div class="card"><h3>Tyre map and km run</h3>';
-AX.forEach(function(a,i){h+='<div class="mute" style="margin-top:8px">'+a[0]+'</div><div class="tyres" style="grid-template-columns:repeat('+a[1].length+',1fr)">'+a[1].map(function(s){var t=TY[pk(i,s)];return '<div class="ty"><b>'+t.no+'</b><span>'+t.brand+' · '+t.cond+'</span><span>'+km(live.km-t.fit)+' km</span><span>'+inr(t.cost+(t.work||0))+'</span><span>'+cpk(t)+'/km</span></div>'}).join('')+'</div>'});
-h+='</div><div class="card"><h3>Tyre history</h3>'+(tyreLog.length?'<ul class="log">'+tyreLog.map(function(l){return '<li><b>'+l.a+' · '+l.c+'</b><div class="mute">'+l.no+' · '+l.b+' · '+l.w+' · at '+km(l.k)+' km'+(l.cost?' · '+inr(l.cost):'')+'</div></li>'}).join('')+'</ul>':'<p class="mute">No tyre work yet. Use Tyre work in the driver view.</p>')+'</div>';return h}
-live.exps=[{t:'Toll',a:1850},{t:'Halting',a:600}];live.exp=2450;
-var ST={adv:15000,days:5,rate:500,ok:{}};
-function settleSheet(){var rows=live.exps.map(function(x,i){if(ST.ok[i]===undefined)ST.ok[i]=true;return '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" style="width:auto" '+(ST.ok[i]?'checked':'')+' onchange="ST.ok['+i+']=this.checked;calcSt()"><span style="flex:1">'+x.t+'</span><b>'+inr(x.a)+'</b></label>'}).join('');
-document.getElementById('layer').innerHTML='<div class="sheet" onclick="if(event.target==this)closeL()"><div><h2>Driver settlement</h2><div class="mute">Ravi · '+live.route+'</div><label>Advance given (₹)</label><input id="sa" type="number" inputmode="numeric" value="'+ST.adv+'" oninput="calcSt()"><div class="row" style="gap:10px;align-items:flex-start"><div style="flex:1"><label>Batta days</label><input id="sd" type="number" inputmode="numeric" value="'+ST.days+'" oninput="calcSt()"></div><div style="flex:1"><label>Rate per day (₹)</label><input id="sr" type="number" inputmode="numeric" value="'+ST.rate+'" oninput="calcSt()"></div></div><label>Expenses entered by driver. Tick to approve.</label>'+rows+'<div id="sres" class="card" style="margin-top:12px"></div><button class="btn" onclick="closeL()">Close</button></div></div>';calcSt()}
-function calcSt(){ST.adv=+document.getElementById('sa').value||0;ST.days=+document.getElementById('sd').value||0;ST.rate=+document.getElementById('sr').value||0;var e=0;live.exps.forEach(function(x,i){if(ST.ok[i])e+=x.a});var b=ST.days*ST.rate,bal=ST.adv-e-b;document.getElementById('sres').innerHTML='<table><tr><td>Advance given</td><td>'+inr(ST.adv)+'</td></tr><tr><td>Approved expenses</td><td>-'+inr(e)+'</td></tr><tr><td>Batta ('+ST.days+' × '+inr(ST.rate)+')</td><td>-'+inr(b)+'</td></tr><tr class="t"><td>'+(bal>=0?'Driver returns':'Pay driver')+'</td><td class="'+(bal>=0?'pos':'neg')+'">'+inr(Math.abs(bal))+'</td></tr></table>'}
+'use strict';
+const $=q=>document.querySelector(q),K='hisaab.v1';
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{veh:[],drv:[],trips:[],ev:[],diesel:92,seq:1};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Storage is full. Download a backup.')}};
+const nid=()=>S.seq++,esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const km=n=>Math.round(n).toLocaleString('en-IN');
+const inr=n=>{const s=Math.abs(Math.round(n)).toString(),l=s.slice(-3),r=s.slice(0,-3);return(n<0?'-':'')+'₹'+(r?r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',':'')+l};
+const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0),by=(a,i)=>a.find(x=>x.id==i)||{},val=i=>$('#'+i).value.trim();
+let mode=localStorage.getItem('hisaab.mode')||'o',tab='trips',openTrip=null,drv=+localStorage.getItem('hisaab.drv')||0,pend=null;
+/* photos live in IndexedDB; this storage layer is what moves to the server in option B */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('hisaab',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()});
+async function putP(k,v){const d=await idb();return new Promise(ok=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(v,k);t.oncomplete=ok;t.onerror=ok})}
+async function getP(k){const d=await idb();return new Promise(ok=>{const q=d.transaction('p').objectStore('p').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})}
+const shrink=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.6))};i.onerror=()=>ok(null);i.src=r.result};r.readAsDataURL(f)});
+const lastKm=v=>Math.max(0,...S.ev.filter(e=>e.veh==v&&e.km).map(e=>e.km));
+function tripCalc(t){const e=S.ev.filter(x=>x.trip==t.id),F=e.filter(x=>x.type=='Fuel'),fuel=sum(F,x=>x.amt),oth=sum(e.filter(x=>x.type=='Expense'),x=>x.amt);
+return{e,fuel,oth,L:sum(F,x=>x.l),d:t.end?t.endKm-t.start:Math.max(0,lastKm(t.veh)-t.start),cost:fuel+oth,profit:t.freight==null?null:t.freight-fuel-oth}}
+function mileage(vid){const f=S.ev.filter(e=>e.veh==vid&&e.type=='Fuel').sort((a,b)=>a.km-b.km),u=f.filter(e=>e.full),v=by(S.veh,vid),o=[];
+for(let i=1;i<u.length;i++){const a=u[i-1],b=u[i],d=b.km-a.km,L=sum(f.filter(e=>e.km>a.km&&e.km<=b.km),e=>e.l);if(d>0&&L>0)o.push({d,L,loss:Math.max(0,L-d/v.std)*S.diesel})}return o}
+function render(){const o=mode=='o';$('#bo').className=o?'on':'';$('#bd').className=o?'':'on';
+$('#nav div').innerHTML=(o?[['trips','Trips'],['fleet','Fleet'],['rep','Reports'],['set','Settings']]:[['trip','My trip']]).map(x=>`<button class="${(o?tab:'trip')==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
+$('#main').innerHTML=o?(openTrip?tripView():{trips:tripsView,fleet:fleetView,rep:repView,set:setView}[tab]()):drvView();
+document.querySelectorAll('img[data-p]').forEach(async i=>{const d=await getP(+i.dataset.p);if(d)i.src=d})}
+const go=t=>{tab=t;openTrip=null;render()};
+function setMode(m){mode=m;localStorage.setItem('hisaab.mode',m);openTrip=null;render()}
+/* owner screens */
+function tripsView(){if(!S.trips.length)return'<div class="card"><h2>No trips yet</h2><p class="mute">Add vehicles and drivers in Fleet, then switch to Driver mode to start a trip.</p></div>';
+return[...S.trips].reverse().map(t=>{const c=tripCalc(t);return`<div class="card tap" onclick="openTrip=${t.id};render()"><div class="row"><h3>${esc(t.from)} to ${esc(t.to)}</h3><span class="chip ${t.end?'c-ok':'c-wait'}">${t.end?'Done':'Running'}</span></div><div class="mute">${esc(by(S.veh,t.veh).reg)} · ${esc(by(S.drv,t.drv).name)} · ${t.date}</div><div class="row" style="margin-top:6px"><span class="mute">${km(c.d)} km · cost ${inr(c.cost)}</span><b class="${c.profit<0?'neg':'pos'}">${c.profit==null?'Add freight':inr(c.profit)}</b></div></div>`}).join('')}
+function tripView(){const t=by(S.trips,openTrip),c=tripCalc(t);
+return`<button class="btn g sm" style="margin-bottom:10px" onclick="openTrip=null;render()">‹ Back</button><div class="card"><h2>${esc(t.from)} to ${esc(t.to)}</h2><div class="mute">${esc(by(S.veh,t.veh).reg)} · ${esc(by(S.drv,t.drv).name)} · ${t.date}</div><label>Freight (₹)</label><input type="number" inputmode="numeric" value="${t.freight==null?'':t.freight}" onchange="setFreight(${t.id},this.value)"><table style="margin-top:10px"><tr><td>Diesel</td><td>${inr(c.fuel)}</td></tr><tr><td>Other expenses</td><td>${inr(c.oth)}</td></tr><tr class="t"><td>Trip profit</td><td class="${c.profit<0?'neg':'pos'}">${c.profit==null?'-':inr(c.profit)}</td></tr><tr><td>Distance</td><td>${km(c.d)} km</td></tr><tr><td>Mileage (approx)</td><td>${c.L&&c.d?(c.d/c.L).toFixed(2)+' km/l':'-'}</td></tr></table></div><div class="card"><h3>Entries</h3><ul class="log">${c.e.map(x=>`<li><b>${esc(x.type=='Expense'?x.note:x.type)}</b> ${x.amt?inr(x.amt):''}<div class="mute">${new Date(x.t).toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'})}${x.km?' · '+km(x.km)+' km':''}${x.l?' · '+x.l+' L'+(x.full?' (full)':''):''}</div>${x.photo?`<img data-p="${x.photo}" alt="" style="max-width:120px;border-radius:8px;margin-top:6px">`:''}</li>`).join('')}</ul></div>`}
+function setFreight(i,v){by(S.trips,i).freight=v===''?null:+v;save();render()}
+function fleetView(){const L=(k,a,f)=>a.map(x=>`<div class="li2"><span><b>${esc(f(x)[0])}</b><div class="mute">${esc(f(x)[1])}</div></span><button class="x" onclick="del('${k}',${x.id})">Remove</button></div>`).join('')||'<p class="mute">None yet.</p>';
+return`<div class="card"><div class="row"><h2>Vehicles</h2><button class="btn sm" onclick="vehForm()">Add</button></div>${L('veh',S.veh,v=>[v.reg,v.type+' · standard '+v.std+' km/l'])}</div><div class="card"><div class="row"><h2>Drivers</h2><button class="btn sm" onclick="drvForm()">Add</button></div>${L('drv',S.drv,d=>[d.name,d.phone])}</div>`}
+function del(k,i){if(S.trips.some(t=>t[k]==i))return alert('This has trips recorded, so it cannot be removed.');if(!confirm('Remove?'))return;S[k]=S[k].filter(x=>x.id!=i);save();render()}
+function repView(){if(!S.veh.length)return'<div class="card"><p class="mute">Add vehicles first.</p></div>';
+return S.veh.map(v=>{const ts=S.trips.filter(t=>t.veh==v.id),cs=ts.map(tripCalc),m=mileage(v.id),d=sum(m,x=>x.d),L=sum(m,x=>x.L),pr=sum(cs.filter(c=>c.profit!=null),c=>c.profit);
+return`<div class="card"><h3>${esc(v.reg)}</h3><table><tr><td>Trips</td><td>${ts.length}</td></tr><tr><td>Distance</td><td>${km(sum(cs,c=>c.d))} km</td></tr><tr><td>Freight</td><td>${inr(sum(ts,t=>t.freight))}</td></tr><tr><td>Diesel and expenses</td><td>${inr(sum(cs,c=>c.cost))}</td></tr><tr class="t"><td>Profit (trips with freight)</td><td class="${pr<0?'neg':'pos'}">${inr(pr)}</td></tr><tr><td>Mileage, full tank to full tank</td><td>${L?(d/L).toFixed(2):'-'} km/l</td></tr><tr><td>Standard mileage</td><td>${v.std} km/l</td></tr><tr><td>Diesel lost to low mileage</td><td class="neg">${inr(sum(m,x=>x.loss))}</td></tr></table></div>`}).join('')}
+function setView(){return`<div class="card"><h2>Settings</h2><label>Diesel rate (₹ per litre)</label><input type="number" inputmode="decimal" value="${S.diesel}" onchange="S.diesel=+this.value||S.diesel;save()"></div><div class="card"><h2>Export and backup</h2><button class="btn g" onclick="expTrips()">Download trips (Excel/CSV)</button><button class="btn g" onclick="expEv()">Download all entries (Excel/CSV)</button><button class="btn g" onclick="dl('hisaab-backup.json',JSON.stringify(S),'application/json')">Download backup</button><label>Restore from backup</label><input type="file" accept=".json" onchange="restore(this)"><p class="mute">Data is stored on this phone only. Download a backup regularly. Photos are not part of the backup.</p></div>`}
+/* export */
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m||'text/csv'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"',csv=r=>'\ufeff'+r.map(x=>x.map(q).join(',')).join('\n');
+function expTrips(){dl('hisaab-trips.csv',csv([['Trip','Date','Vehicle','Driver','From','To','Start km','End km','Distance km','Freight','Diesel','Other expenses','Profit']].concat(S.trips.map(t=>{const c=tripCalc(t);return[t.id,t.date,by(S.veh,t.veh).reg,by(S.drv,t.drv).name,t.from,t.to,t.start,t.endKm,c.d,t.freight,c.fuel,c.oth,c.profit]}))))}
+function expEv(){dl('hisaab-entries.csv',csv([['Trip','Time','Vehicle','Driver','Type','Category','Odometer km','Litres','Full tank','Amount']].concat(S.ev.map(e=>{const t=by(S.trips,e.trip);return[e.trip,e.t,by(S.veh,e.veh).reg,by(S.drv,t.drv).name,e.type,e.note,e.km,e.l,e.full?'Yes':e.type=='Fuel'?'No':'',e.amt]}))))}
+function restore(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.veh)||!Array.isArray(d.trips)||!Array.isArray(d.ev)||!Array.isArray(d.drv))throw 0;if(!confirm('Replace all data on this phone with the backup?'))return;S=d;save();render()}catch(e){alert('This is not a valid Hisaab backup.')}};r.readAsText(f)}
+/* forms */
+function sheet(t,b,ok,l){$('#layer').innerHTML=`<div class="sheet" onclick="if(event.target==this)closeL()"><div><h2>${t}</h2>${b}<button class="btn" onclick="${ok}">${l||'Save'}</button><button class="btn g" onclick="closeL()">Cancel</button></div></div>`}
+const closeL=()=>{$('#layer').innerHTML='';pend=null};
+const vehForm=()=>sheet('Add vehicle','<label>Registration number</label><input id=f1 placeholder="KL 11 AB 4521"><label>Type</label><input id=f2 placeholder="10-wheeler"><label>Standard mileage (km/l)</label><input id=f3 type=number inputmode=decimal value=3.8>','addVeh()');
+function addVeh(){if(!val('f1'))return alert('Enter the registration number.');S.veh.push({id:nid(),reg:val('f1').toUpperCase(),type:val('f2'),std:+val('f3')||3.5});save();closeL();render()}
+const drvForm=()=>sheet('Add driver','<label>Name</label><input id=f1><label>Phone</label><input id=f2 type=tel inputmode=tel>','addDrv()');
+function addDrv(){if(!val('f1'))return alert('Enter the name.');S.drv.push({id:nid(),name:val('f1'),phone:val('f2')});save();closeL();render()}
+const phField=()=>'<label>Odometer photo</label><input id=ph type=file accept="image/*" capture="environment" onchange="gotPh(this)"><img id=pv alt="" style="display:none;max-width:100%;border-radius:8px;margin-top:6px">';
+async function gotPh(i){const f=i.files[0];if(!f)return;pend=await shrink(f);const p=$('#pv');if(pend){p.src=pend;p.style.display='block'}}
+async function addEv(t,type,o){const e=Object.assign({id:nid(),trip:t.id,veh:t.veh,type,t:new Date().toISOString()},o);if(pend){const p=nid();await putP(p,pend);e.photo=p;pend=null}S.ev.push(e);save();closeL();render()}
+/* driver screens */
+const myTrip=()=>S.trips.find(t=>t.drv==drv&&!t.end);
+const pick=d=>{drv=d;localStorage.setItem('hisaab.drv',d);render()};
+function drvView(){if(!S.drv.length||!S.veh.length)return'<div class="card"><h2>Set up first</h2><p class="mute">Switch to Owner and add at least one vehicle and one driver in Fleet.</p></div>';
+if(!by(S.drv,drv).id)return`<div class="card"><h2>Who are you?</h2>${S.drv.map(d=>`<button class="btn g" onclick="pick(${d.id})">${esc(d.name)}</button>`).join('')}</div>`;
+const t=myTrip();if(!t)return`<div class="card"><h2>Hello ${esc(by(S.drv,drv).name)}</h2><p class="mute">No trip running.</p><button class="btn" onclick="startForm()">Start trip</button><button class="btn g" onclick="pick(0)">Change driver</button></div>`;
+return`<div class="card"><div class="row"><div><h2>${esc(t.from)} to ${esc(t.to)}</h2><div class="mute">${esc(by(S.veh,t.veh).reg)}</div></div><span class="chip c-ok">On trip</span></div><div class="mute" style="margin-top:8px">Last odometer</div><div class="big">${km(lastKm(t.veh))} km</div><div class="mute">Driven: ${km(lastKm(t.veh)-t.start)} km</div></div><div class="grid">`+[['Fuel','⛽','Fuel filled','p'],['Expense','🧾','Add expense'],['Loading','📦','Loading'],['Unloading','🏭','Unloading']].map(a=>`<button class="act ${a[3]||''}" onclick="evForm('${a[0]}')"><span>${a[1]}</span>${a[2]}</button>`).join('')+`</div><button class="act" style="width:100%" onclick="evForm('End')"><span>🏁</span>End trip</button><div class="card" style="margin-top:12px"><h3>My entries</h3><ul class="log">${S.ev.filter(e=>e.trip==t.id).slice(-6).reverse().map(e=>`<li><b>${esc(e.type=='Expense'?e.note:e.type)}</b>${e.amt?' '+inr(e.amt):''}<div class="mute">${e.km?km(e.km)+' km':''}${e.l?' · '+e.l+' L':''}</div></li>`).join('')}</ul></div>`}
+function startForm(){sheet('Start trip',`<label>Vehicle</label><select id=f1 onchange="$('#f4').value=lastKm(this.value)">${S.veh.map(v=>`<option value=${v.id}>${esc(v.reg)}</option>`).join('')}</select><label>From</label><input id=f2><label>To</label><input id=f3><label>Odometer (km)</label><input id=f4 type=number inputmode=numeric value="${lastKm(S.veh[0].id)}">${phField()}`,'doStart()','Start')}
+async function doStart(){const v=+val('f1'),k=+val('f4');if(!val('f2')||!val('f3'))return alert('Enter from and to.');if(!(k>=lastKm(v)))return alert('Odometer cannot be lower than the last reading ('+km(lastKm(v))+').');
+const t={id:nid(),veh:v,drv,from:val('f2'),to:val('f3'),start:k,date:new Date().toISOString().slice(0,10),end:null,endKm:null,freight:null};S.trips.push(t);await addEv(t,'Start',{km:k})}
+function evForm(type){const t=myTrip();let b='';if(type!='Expense')b+=`<label>Odometer (km)</label><input id=f1 type=number inputmode=numeric value="${lastKm(t.veh)}">`;
+if(type=='Fuel')b+='<label>Litres</label><input id=f2 type=number inputmode=decimal><label>Amount (₹)</label><input id=f3 type=number inputmode=decimal><label style="display:flex;gap:8px;align-items:center"><input id=f4 type=checkbox checked style="width:auto"> Tank filled full</label>';
+if(type=='Expense')b+='<label>Type</label><select id=f2>'+['Toll','Batta','Halting','Loading and unloading','Police or RTO','Other'].map(x=>'<option>'+x+'</option>').join('')+'</select><label>Amount (₹)</label><input id=f3 type=number inputmode=decimal>';
+if(type!='Expense')b+=phField();sheet(type=='End'?'End trip':type,b,`doEv('${type}')`)}
+async function doEv(type){const t=myTrip(),o={};if(type!='Expense'){const k=+val('f1');if(!(k>=lastKm(t.veh)))return alert('Odometer cannot be lower than the last reading ('+km(lastKm(t.veh))+').');o.km=k}
+if(type=='Fuel'){o.l=+val('f2');o.amt=+val('f3');o.full=$('#f4').checked;if(!(o.l>0))return alert('Enter the litres.')}
+if(type=='Expense'){o.note=val('f2');o.amt=+val('f3');if(!(o.amt>0))return alert('Enter the amount.')}
+if(type=='End'){t.end=new Date().toISOString();t.endKm=o.km}
+await addEv(t,type,o)}
 render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
