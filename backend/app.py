@@ -8,8 +8,9 @@ app = FastAPI()
 ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "https://urbanthrift.github.io").split(",")]
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["*"])
 
-MODEL = os.environ.get("MODEL", "claude-haiku-5-5")
 APP_CODE = os.environ.get("APP_CODE", "")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+ANTHROPIC_MODEL = os.environ.get("MODEL", "claude-haiku-5-5")
 
 PROMPTS = {
     "odometer": 'This is a photo of a truck odometer or dashboard. Return only JSON: {"km": <integer, the total distance reading in km, no decimals>}. If you cannot read it, return {"km": null}.',
@@ -23,6 +24,31 @@ class ReadRequest(BaseModel):
     image: str  # data URL, e.g. data:image/jpeg;base64,....
 
 
+async def ask_gemini(key, mime, data, prompt):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    body = {"contents": [{"parts": [{"inline_data": {"mime_type": mime, "data": data}}, {"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json"}}
+    async with httpx.AsyncClient(timeout=45) as c:
+        r = await c.post(url, json=body, headers={"x-goog-api-key": key})
+    if r.status_code == 429:
+        raise HTTPException(429, "free limit reached, try again later")
+    if r.status_code != 200:
+        raise HTTPException(502, "reader error")
+    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+
+
+async def ask_anthropic(key, mime, data, prompt):
+    body = {"model": ANTHROPIC_MODEL, "max_tokens": 400, "messages": [{"role": "user", "content": [
+        {"type": "image", "source": {"type": "base64", "media_type": mime, "data": data}},
+        {"type": "text", "text": prompt}]}]}
+    async with httpx.AsyncClient(timeout=45) as c:
+        r = await c.post("https://api.anthropic.com/v1/messages", json=body,
+                         headers={"x-api-key": key, "anthropic-version": "2023-06-01"})
+    if r.status_code != 200:
+        raise HTTPException(502, "reader error")
+    return r.json()["content"][0]["text"]
+
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -30,8 +56,8 @@ def health():
 
 @app.post("/read")
 async def read(r: ReadRequest, x_app_code: str = Header(default="")):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
+    gkey, akey = os.environ.get("GEMINI_API_KEY"), os.environ.get("ANTHROPIC_API_KEY")
+    if not (gkey or akey):
         raise HTTPException(500, "server is not configured")
     if APP_CODE and x_app_code != APP_CODE:
         raise HTTPException(401, "wrong access code")
@@ -40,20 +66,8 @@ async def read(r: ReadRequest, x_app_code: str = Header(default="")):
     m = re.match(r"data:(image/(?:jpeg|png|webp));base64,(.+)$", r.image, re.S)
     if not m or len(r.image) > 4_000_000:
         raise HTTPException(400, "bad image")
-    body = {
-        "model": MODEL,
-        "max_tokens": 400,
-        "messages": [{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": m.group(1), "data": m.group(2)}},
-            {"type": "text", "text": PROMPTS[r.kind]},
-        ]}],
-    }
-    async with httpx.AsyncClient(timeout=45) as c:
-        resp = await c.post("https://api.anthropic.com/v1/messages", json=body,
-                            headers={"x-api-key": key, "anthropic-version": "2023-06-01"})
-    if resp.status_code != 200:
-        raise HTTPException(502, "reader error")
-    text = resp.json()["content"][0]["text"]
+    ask = ask_gemini if gkey else ask_anthropic
+    text = await ask(gkey or akey, m.group(1), m.group(2), PROMPTS[r.kind])
     try:
         return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
     except Exception:
