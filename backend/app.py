@@ -1,6 +1,7 @@
-import os, json, re
+import os, json, re, time
+from collections import defaultdict, deque
 import httpx
-from fastapi import FastAPI, HTTPException, Header
+from fastapi import FastAPI, HTTPException, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -17,6 +18,28 @@ PROMPTS = {
     "fuel_slip": 'This is a fuel pump slip or receipt. Return only JSON: {"litres": <number or null>, "amount": <total rupees, number or null>, "rate": <rupees per litre or null>, "pump": <string or null>, "date": "<YYYY-MM-DD or null>"}.',
     "bill": 'This is a transport invoice, bill or LR (lorry receipt). Return only JSON: {"invoice_no": <string or null>, "date": "<YYYY-MM-DD or null>", "party": <consignee or buyer name or null>, "material": <string or null>, "weight": <string with unit or null>, "amount": <total rupees, number or null>, "gstin": <string or null>, "eway_bill": <string or null>}.',
 }
+
+
+PER_MIN = int(os.environ.get("PER_MINUTE", "20"))
+DAILY = int(os.environ.get("DAILY_LIMIT", "800"))
+HITS = defaultdict(deque)
+DAY = {"d": None, "n": 0}
+
+
+def limit(ip):
+    now = time.time()
+    q = HITS[ip]
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= PER_MIN:
+        raise HTTPException(429, "too many requests")
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    if DAY["d"] != today:
+        DAY["d"], DAY["n"] = today, 0
+    if DAY["n"] >= DAILY:
+        raise HTTPException(429, "daily limit reached")
+    q.append(now)
+    DAY["n"] += 1
 
 
 class ReadRequest(BaseModel):
@@ -55,7 +78,7 @@ def health():
 
 
 @app.post("/read")
-async def read(r: ReadRequest, x_app_code: str = Header(default="")):
+async def read(r: ReadRequest, request: Request, x_app_code: str = Header(default="")):
     gkey, akey = os.environ.get("GEMINI_API_KEY"), os.environ.get("ANTHROPIC_API_KEY")
     if not (gkey or akey):
         raise HTTPException(500, "server is not configured")
@@ -66,6 +89,8 @@ async def read(r: ReadRequest, x_app_code: str = Header(default="")):
     m = re.match(r"data:(image/(?:jpeg|png|webp));base64,(.+)$", r.image, re.S)
     if not m or len(r.image) > 4_000_000:
         raise HTTPException(400, "bad image")
+    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0].strip()
+    limit(ip)
     ask = ask_gemini if gkey else ask_anthropic
     text = await ask(gkey or akey, m.group(1), m.group(2), PROMPTS[r.kind])
     try:
