@@ -9,8 +9,12 @@ services:
     envVars:
       - key: GEMINI_API_KEY
         sync: false
-      - key: APP_CODE
+      - key: SUPABASE_URL
         sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SECRET
+        generateValue: true
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
       - key: ALLOWED_ORIGINS
